@@ -1,0 +1,61 @@
+# Builds the release zip (exe, Zadig, user guide, source) with build.ps1, which runs the tests first.
+# - Pushing a tag `v*` publishes it as a GitHub release.
+# - Running it by hand (Actions → Release → Run workflow) only uploads it as a workflow artifact.
+# See docs/releasing.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # PyInstaller builds for the OS it runs on, so the .exe needs a Windows runner.
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Work out the version
+        id: version
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        shell: powershell
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: powershell -ExecutionPolicy Bypass -File build.ps1 -Version $env:VERSION
+
+      - name: Upload workflow artifact
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          path: release/P2K-Photo-Rescue-${{ steps.version.outputs.version }}.zip
+          # Upload the zip as-is (it's already a zip), named after the file.
+          archive: false
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        # A tag with a hyphen (v1.0.0-rc1, v1.0.0-beta) is published as a pre-release.
+        run: |
+          pre=
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" "release/P2K-Photo-Rescue-$VERSION.zip" \
+            --title "$GITHUB_REF_NAME" --generate-notes --verify-tag $pre

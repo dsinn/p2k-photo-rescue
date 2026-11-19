@@ -13,28 +13,25 @@ the same protocol and are likely to work, but haven't been tried.
 
 ## Using it
 
-Needs Windows 10/11, Python 3.10 or newer, and a mini-USB DATA cable (some
-cables only charge).
+<!-- user-guide:start -->
+1. Download and unzip the release. Don't run anything from inside the zip.
+2. Charge and switch on the phone. Plug it in with a mini-USB DATA cable
+   (some cables only charge).
+3. Double-click `P2K-Photo-Rescue.exe`. If Windows says "Windows protected
+   your PC", click More info > Run anyway.
+4. Follow the window. It may ask you to do a one-time driver step with Zadig
+   (included), possibly twice.
+5. When it's done, "Motorola phone backup" opens on your Desktop. The photos
+   are in "Photos and videos".
 
-```powershell
-python -m pip install pyusb libusb-package pyserial
-python p2k_rescue.py [--out DIR] [--no-system] [--list-only]
-```
+Something went wrong? Attach `p2k-rescue-log.txt` from that folder when you
+ask for help or report a bug. It's a copy of everything the window showed,
+plus technical detail. Running the program again is safe; it skips files it
+has already copied.
+<!-- user-guide:end -->
 
-Charge and switch on the phone, and plug it in first. The program switches it
-into file-transfer mode. The first time, it walks you through attaching
-Windows' WinUSB driver with [Zadig](https://zadig.akeo.ie); put `zadig*.exe`
-next to `p2k_rescue.py` and it opens Zadig for you.
-
-Everything goes to "Motorola phone backup" on your Desktop, or to `--out`:
-
-- `Photos and videos`: the pictures and videos, gathered in one place
-- `All phone files`: a full copy of the phone's file system
-- `file-list.csv`: every file on the phone
-- `p2k-rescue-log.txt`: a copy of everything shown on screen, plus
-  technical detail. Attach it to bug reports.
-
-Running it again is safe; it skips files it has already copied.
+The backup folder also holds `All phone files` (a full copy of the phone's
+file system) and `file-list.csv` (every file on the phone).
 
 ## How it works
 
@@ -61,6 +58,24 @@ treats the interface as ready only once the claim succeeds.
 Newer "P2K05" phones use bulk endpoints instead. That path is implemented
 from p2k-core's description, but is untested.
 
+## Building
+
+Requires Python 3.10+ on Windows.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+This sets up a virtualenv and runs the tests against a simulated phone. It
+downloads Zadig and checks its SHA-256, builds a single-file `.exe` with
+PyInstaller, and packs `release\P2K-Photo-Rescue-<version>.zip`. The
+`READ ME FIRST.txt` in the zip is generated from the "Using it" section above.
+
+Pushing a `v*` tag builds and publishes a GitHub release; see
+[docs/releasing.md](docs/releasing.md).
+
+To run from source: `python p2k_rescue.py [--out DIR] [--no-system] [--list-only]`.
+
 ## Credits
 
 The P2K protocol details come from these projects:
@@ -69,7 +84,8 @@ The P2K protocol details come from these projects:
 - [moto4lin / p2kmoto](https://sourceforge.net/projects/moto4lin/) by Dmitry Nezhevenko
 - [p2kc / p2k-core](https://github.com/pulkomandy/p2kc)
 
-[Zadig](https://zadig.akeo.ie) by Akeo Consulting attaches the WinUSB driver.
+[Zadig](https://zadig.akeo.ie) by Akeo Consulting ships in the release zip,
+unmodified.
 
 ## License
 

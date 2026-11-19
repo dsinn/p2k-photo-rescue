@@ -1,4 +1,10 @@
+*.spec
 .venv/
 __pycache__/
+_version.py
+build/
+dist/
 file-list.csv
 p2k-rescue-log.txt
+release/
+vendor/
