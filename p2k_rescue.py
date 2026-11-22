@@ -920,7 +920,7 @@ def wizard(args):
             say()
             say("Problem: %s" % e)
             say("Unplug the phone, wait 5 seconds and plug it back in, then try again.")
-            say("If this keeps happening, include this log file when you ask for help:")
+            say("Technical detail is in the log file:")
             say("   %s" % log_path)
             pause("Press Enter to try again (or close this window to stop)...")
         except Exception as e:
@@ -934,8 +934,8 @@ def wizard(args):
             if drops > 8 or (drops > 1 and no_progress):
                 say()
                 say("The same problem happened again without any files being copied,")
-                say("so replugging isn't going to fix it. Please include this log")
-                say("file when you ask for help or report the problem:")
+                say("so replugging isn't going to fix it. Technical detail is in")
+                say("the log file:")
                 say("   %s" % log_path)
                 break
             say()
@@ -984,8 +984,8 @@ def main(argv=None):
         say("\nStopped.")
     except Exception:
         print(traceback.format_exc())
-        say("Something went wrong. Please include the log file (p2k-rescue-log.txt "
-            "in the backup folder) when you ask for help or report the problem.")
+        say("Something went wrong. Technical detail is in the log file "
+            "(p2k-rescue-log.txt in the backup folder).")
         pause("Press Enter to close this window...")
 
 

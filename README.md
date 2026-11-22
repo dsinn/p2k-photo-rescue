@@ -3,6 +3,10 @@
 > **Note:** This project was vibe-coded by Claude Opus 5.5, Anthropic's AI
 > model. It has worked on a real phone, but review the code before relying on
 > it.
+>
+> **This project is not maintained.** It is published as-is, in case it helps
+> someone. Issues and pull requests won't be answered. If you want to change
+> it, fork it.
 
 Copy photos and every other file off an old Motorola P2K phone (RAZR V3 and
 relatives) onto Windows 10/11 over USB, with no Motorola drivers. It only
@@ -24,10 +28,9 @@ the same protocol and are likely to work, but haven't been tried.
 5. When it's done, "Motorola phone backup" opens on your Desktop. The photos
    are in "Photos and videos".
 
-Something went wrong? Attach `p2k-rescue-log.txt` from that folder when you
-ask for help or report a bug. It's a copy of everything the window showed,
-plus technical detail. Running the program again is safe; it skips files it
-has already copied.
+Something went wrong? Running the program again is safe; it skips files it
+has already copied. `p2k-rescue-log.txt` in that folder is a copy of
+everything the window showed, plus technical detail.
 <!-- user-guide:end -->
 
 The backup folder also holds `All phone files` (a full copy of the phone's
